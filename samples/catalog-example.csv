@@ -1,0 +1,13 @@
+sku,ean,title,size,colour,brand,material,photo_links,expected_parts
+TS-100-S-WHITE,5400123000010,"Classic Cotton T-Shirt",S,White,Northwind,"100% cotton",https://placehold.co/800x1000?text=TS-100-S-WHITE-front|https://placehold.co/800x1000?text=TS-100-S-WHITE-back,""
+TS-100-M-WHITE,5400123000027,"Classic Cotton T-Shirt",M,White,Northwind,"100% cotton",https://placehold.co/800x1000?text=TS-100-M-WHITE-front|https://placehold.co/800x1000?text=TS-100-M-WHITE-back,""
+TS-100-L-WHITE,5400123000034,"Classic Cotton T-Shirt",L,White,Northwind,"100% cotton",https://placehold.co/800x1000?text=TS-100-L-WHITE-front|https://placehold.co/800x1000?text=TS-100-L-WHITE-back,""
+TS-100-M-NAVY,5400123000041,"Classic Cotton T-Shirt",M,Navy,Northwind,"100% cotton",https://placehold.co/800x1000?text=TS-100-M-NAVY-front|https://placehold.co/800x1000?text=TS-100-M-NAVY-back,""
+TS-100-L-NAVY,5400123000058,"Classic Cotton T-Shirt",L,Navy,Northwind,"100% cotton",https://placehold.co/800x1000?text=TS-100-L-NAVY-front|https://placehold.co/800x1000?text=TS-100-L-NAVY-back,""
+JK-200-S-BLACK,5400123000065,"Quilted Winter Jacket",S,Black,Northwind,"Polyester shell, recycled fill",https://placehold.co/800x1000?text=JK-200-S-BLACK-front|https://placehold.co/800x1000?text=JK-200-S-BLACK-back,"belt|dust bag"
+JK-200-M-BLACK,5400123000072,"Quilted Winter Jacket",M,Black,Northwind,"Polyester shell, recycled fill",https://placehold.co/800x1000?text=JK-200-M-BLACK-front|https://placehold.co/800x1000?text=JK-200-M-BLACK-back,"belt|dust bag"
+JK-200-L-BLACK,5400123000089,"Quilted Winter Jacket",L,Black,Northwind,"Polyester shell, recycled fill",https://placehold.co/800x1000?text=JK-200-L-BLACK-front|https://placehold.co/800x1000?text=JK-200-L-BLACK-back,"belt|dust bag"
+JK-200-M-OLIVE,5400123000096,"Quilted Winter Jacket",M,Olive,Northwind,"Polyester shell, recycled fill",https://placehold.co/800x1000?text=JK-200-M-OLIVE-front|https://placehold.co/800x1000?text=JK-200-M-OLIVE-back,"belt|dust bag"
+DR-300-36-SAND,5400123000102,"Linen Wrap Dress",36,Sand,Alder & Co,"55% linen, 45% viscose",https://placehold.co/800x1000?text=DR-300-36-SAND-front|https://placehold.co/800x1000?text=DR-300-36-SAND-back,"belt"
+DR-300-38-SAND,5400123000119,"Linen Wrap Dress",38,Sand,Alder & Co,"55% linen, 45% viscose",https://placehold.co/800x1000?text=DR-300-38-SAND-front|https://placehold.co/800x1000?text=DR-300-38-SAND-back,"belt"
+DR-300-40-SAND,5400123000126,"Linen Wrap Dress",40,Sand,Alder & Co,"55% linen, 45% viscose",https://placehold.co/800x1000?text=DR-300-40-SAND-front|https://placehold.co/800x1000?text=DR-300-40-SAND-back,"belt"

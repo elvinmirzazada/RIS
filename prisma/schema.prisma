@@ -1,0 +1,206 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+enum Tier {
+  CHECK
+  PREPARE
+  LIST_READY
+}
+
+enum Role {
+  OPERATOR
+  MERCHANT
+  ADMIN
+  MERCHANT_ADMIN
+}
+
+enum Grade {
+  A
+  B
+  C
+  D
+  X
+}
+
+enum ItemStatus {
+  IN_PROGRESS
+  SAVED
+}
+
+model Company {
+  id        String   @id @default(cuid())
+  name      String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  merchants Merchant[]
+  users     User[]
+}
+
+model Merchant {
+  id           String   @id @default(cuid())
+  companyId    String
+  name         String
+  tier         Tier     @default(CHECK)
+  gradeActions Json
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  company  Company   @relation(fields: [companyId], references: [id])
+  users    User[]
+  products Product[]
+  items    Item[]
+
+  @@unique([companyId, name])
+}
+
+model User {
+  id            String   @id @default(cuid())
+  name          String
+  email         String   @unique
+  emailVerified Boolean  @default(false)
+  image         String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  role          Role     @default(OPERATOR)
+  merchantId    String?
+  companyId     String?
+  disabled      Boolean  @default(false)
+
+  company  Company?   @relation(fields: [companyId], references: [id])
+  merchant Merchant?  @relation(fields: [merchantId], references: [id])
+  sessions Session[]
+  accounts Account[]
+  items    Item[]
+
+  @@index([merchantId])
+  @@index([companyId])
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  expiresAt DateTime
+  token     String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  ipAddress String?
+  userAgent String?  @db.Text
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model Account {
+  id                    String    @id @default(cuid())
+  accountId             String
+  providerId            String
+  userId                String
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accessToken           String?   @db.Text
+  refreshToken          String?   @db.Text
+  idToken               String?   @db.Text
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  @@index([userId])
+}
+
+model Verification {
+  id         String   @id @default(cuid())
+  identifier String
+  value      String   @db.Text
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([identifier])
+}
+
+model Product {
+  id            String   @id @default(cuid())
+  merchantId    String
+  sku           String
+  ean           String?
+  title         String
+  size          String?
+  colour        String?
+  brand         String?
+  material      String?
+  photoLinks    Json
+  expectedParts Json
+  active        Boolean  @default(true)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  merchant Merchant @relation(fields: [merchantId], references: [id])
+  items    Item[]
+
+  @@unique([merchantId, sku])
+  @@index([merchantId, ean])
+  @@index([ean])
+}
+
+model Item {
+  id          String      @id @default(cuid())
+  merchantId  String
+  productId   String?
+  scannedAt   DateTime    @default(now())
+  operatorId  String
+  grade       Grade?
+  status      ItemStatus  @default(IN_PROGRESS)
+  note        String?     @db.Text
+  orderNumber String?
+  gradeAction String? @db.Text
+  savedAt     DateTime?
+
+  merchant Merchant @relation(fields: [merchantId], references: [id])
+  product  Product? @relation(fields: [productId], references: [id], onDelete: Restrict)
+  operator User     @relation(fields: [operatorId], references: [id])
+  answers  Answer[]
+  photos   Photo[]
+
+  @@index([merchantId, scannedAt])
+  @@index([productId])
+  @@index([operatorId])
+}
+
+model Answer {
+  id        String @id @default(cuid())
+  itemId    String
+  checkName String
+  result    String
+  item      Item   @relation(fields: [itemId], references: [id], onDelete: Cascade)
+
+  @@unique([itemId, checkName])
+}
+
+model Photo {
+  id       String   @id @default(cuid())
+  itemId   String
+  shotType String
+  filePath String
+  takenAt  DateTime @default(now())
+  item     Item     @relation(fields: [itemId], references: [id], onDelete: Cascade)
+
+  @@unique([itemId, shotType])
+  @@index([itemId])
+}
+
+// Sign-in rate limit counters shared by every app instance (Better Auth, storage "database").
+model RateLimit {
+  id          String @id @default(cuid())
+  key         String @unique
+  count       Int
+  lastRequest BigInt
+}

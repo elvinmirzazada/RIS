@@ -1,0 +1,99 @@
+# Reference deployment: app, MySQL and MinIO (S3-compatible photo storage) on one host.
+# MinIO no longer publishes images on Docker Hub; this file uses the Chainguard build. Any S3-compatible store works.
+# Secrets come from an env file that is not committed (copy .env.production.example, fill it in):
+#   docker-compose --env-file .env.production -f docker-compose.prod.yml up -d --build
+# Compose reads the same file for the ${...} values below. Use letters and digits in passwords (no URL-special characters).
+name: ${COMPOSE_PROJECT_NAME:-ris-prod}
+
+x-app-env: &app-env
+  NODE_ENV: production
+  # allowPublicKeyRetrieval: MySQL 8 needs it (or TLS) to log the app in again after the database restarts. It is acceptable on
+  # this private compose network; for a managed database use ?ssl=true instead.
+  DATABASE_URL: mysql://${MYSQL_USER}:${MYSQL_PASSWORD}@db:3306/${MYSQL_DATABASE}?allowPublicKeyRetrieval=true
+  BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET}
+  BETTER_AUTH_URL: ${BETTER_AUTH_URL}
+  AUTH_TRUSTED_ORIGINS: ${AUTH_TRUSTED_ORIGINS:-}
+  AUTH_TRUSTED_PROXIES: ${AUTH_TRUSTED_PROXIES:-}
+  APP_TIME_ZONE: ${APP_TIME_ZONE:-Europe/Tallinn}
+  PHOTO_STORAGE: s3
+  S3_ENDPOINT: http://minio:9000
+  S3_REGION: ${S3_REGION:-us-east-1}
+  S3_BUCKET: ${S3_BUCKET:-ris-photos}
+  S3_ACCESS_KEY_ID: ${MINIO_ROOT_USER}
+  S3_SECRET_ACCESS_KEY: ${MINIO_ROOT_PASSWORD}
+  S3_FORCE_PATH_STYLE: "true"
+
+services:
+  db:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p\"$$MYSQL_ROOT_PASSWORD\" --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  minio:
+    image: cgr.dev/chainguard/minio:latest
+    restart: unless-stopped
+    command: server /data
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD}
+    volumes:
+      - minio_data:/data
+    ports:
+      # Local only; the app reaches MinIO over the internal network. Remove to close it entirely.
+      - "127.0.0.1:${MINIO_PORT:-9000}:9000"
+
+  # Creates the private bucket; retried until MinIO answers. Buckets are private unless a policy makes them public.
+  create-bucket:
+    image: cgr.dev/chainguard/minio-client:latest
+    depends_on:
+      - minio
+    restart: on-failure
+    environment:
+      MC_HOST_local: http://${MINIO_ROOT_USER}:${MINIO_ROOT_PASSWORD}@minio:9000
+    command: ["mb", "--ignore-existing", "local/${S3_BUCKET:-ris-photos}"]
+
+  app:
+    build:
+      context: .
+      target: runner
+    image: ris:latest
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+      create-bucket:
+        condition: service_completed_successfully
+    environment: *app-env
+    ports:
+      # Put a TLS reverse proxy in front (docs/deployment.md); set APP_BIND=0.0.0.0 only if the host is the edge.
+      - "${APP_BIND:-127.0.0.1}:${APP_PORT:-3000}:3000"
+
+  # Run on demand only: migrations and the first admin. See docs/deployment.md.
+  tools:
+    build:
+      context: .
+      target: tools
+    image: ris-tools:latest
+    profiles: ["tools"]
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      <<: *app-env
+      SEED_ADMIN_EMAIL: ${SEED_ADMIN_EMAIL:-}
+      SEED_ADMIN_PASSWORD: ${SEED_ADMIN_PASSWORD:-}
+
+volumes:
+  db_data:
+  minio_data:

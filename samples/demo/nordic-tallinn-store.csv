@@ -1,0 +1,21 @@
+sku,ean,title,size,colour,brand,material,photo_links,expected_parts
+NO-OC-CHA-M,4799100000015,Wool Blend Overcoat,M,Charcoal,Nordvik,"70% wool, 30% polyamide",http://localhost:3000/demo/catalog/wool-blend-overcoat-charcoal.jpg,belt
+NO-OC-CHA-L,4799100000022,Wool Blend Overcoat,L,Charcoal,Nordvik,"70% wool, 30% polyamide",http://localhost:3000/demo/catalog/wool-blend-overcoat-charcoal.jpg,belt
+NO-OC-CAM-M,4799100000039,Wool Blend Overcoat,M,Camel,Nordvik,"70% wool, 30% polyamide",http://localhost:3000/demo/catalog/wool-blend-overcoat-camel.jpg,belt
+NO-OC-CAM-L,4799100000046,Wool Blend Overcoat,L,Camel,Nordvik,"70% wool, 30% polyamide",http://localhost:3000/demo/catalog/wool-blend-overcoat-camel.jpg,belt
+NO-SW-NAV-M,4799100000053,Merino Crew Sweater,M,Navy,Nordvik,100% merino wool,http://localhost:3000/demo/catalog/merino-crew-sweater-navy.jpg,
+NO-SW-NAV-L,4799100000060,Merino Crew Sweater,L,Navy,Nordvik,100% merino wool,http://localhost:3000/demo/catalog/merino-crew-sweater-navy.jpg,
+NO-SW-CRE-M,4799100000077,Merino Crew Sweater,M,Cream,Nordvik,100% merino wool,http://localhost:3000/demo/catalog/merino-crew-sweater-cream.jpg,
+NO-SW-CRE-L,4799100000084,Merino Crew Sweater,L,Cream,Nordvik,100% merino wool,http://localhost:3000/demo/catalog/merino-crew-sweater-cream.jpg,
+NO-RP-YEL-M,4799100000091,Waterproof Rain Parka,M,Yellow,Fjellvind,"Recycled polyester, taped seams",http://localhost:3000/demo/catalog/waterproof-rain-parka-yellow.jpg,hood
+NO-RP-YEL-L,4799100000107,Waterproof Rain Parka,L,Yellow,Fjellvind,"Recycled polyester, taped seams",http://localhost:3000/demo/catalog/waterproof-rain-parka-yellow.jpg,hood
+NO-RP-BLA-M,4799100000114,Waterproof Rain Parka,M,Black,Fjellvind,"Recycled polyester, taped seams",http://localhost:3000/demo/catalog/waterproof-rain-parka-black.jpg,hood
+NO-JN-IND-30,4799100000121,Straight Fit Jeans,30,Indigo,Alder & Co,"98% cotton, 2% elastane",http://localhost:3000/demo/catalog/straight-fit-jeans-indigo.jpg,
+NO-JN-IND-32,4799100000138,Straight Fit Jeans,32,Indigo,Alder & Co,"98% cotton, 2% elastane",http://localhost:3000/demo/catalog/straight-fit-jeans-indigo.jpg,
+NO-JN-IND-34,4799100000145,Straight Fit Jeans,34,Indigo,Alder & Co,"98% cotton, 2% elastane",http://localhost:3000/demo/catalog/straight-fit-jeans-indigo.jpg,
+NO-PS-WHI-S,4799100000152,Poplin Shirt,S,White,Alder & Co,100% cotton poplin,http://localhost:3000/demo/catalog/poplin-shirt-white.jpg,
+NO-PS-WHI-M,4799100000169,Poplin Shirt,M,White,Alder & Co,100% cotton poplin,http://localhost:3000/demo/catalog/poplin-shirt-white.jpg,
+NO-PS-WHI-L,4799100000176,Poplin Shirt,L,White,Alder & Co,100% cotton poplin,http://localhost:3000/demo/catalog/poplin-shirt-white.jpg,
+NO-DV-FOR-M,4799100000183,Down Vest,M,Forest,Fjellvind,"Nylon shell, duck down fill",http://localhost:3000/demo/catalog/down-vest-forest.jpg,dust bag
+NO-DV-FOR-L,4799100000190,Down Vest,L,Forest,Fjellvind,"Nylon shell, duck down fill",http://localhost:3000/demo/catalog/down-vest-forest.jpg,dust bag
+NO-DV-BLA-L,4799100000206,Down Vest,L,Black,Fjellvind,"Nylon shell, duck down fill",http://localhost:3000/demo/catalog/down-vest-black.jpg,dust bag

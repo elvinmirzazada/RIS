@@ -1,0 +1,19 @@
+sku,ean,title,size,colour,brand,material,photo_links,expected_parts
+UT-GT-BLA-S,4799300000013,Oversized Graphic Tee,S,Black,Urban Thread,100% cotton jersey,http://localhost:3000/demo/catalog/oversized-graphic-tee-black.jpg,
+UT-GT-BLA-M,4799300000020,Oversized Graphic Tee,M,Black,Urban Thread,100% cotton jersey,http://localhost:3000/demo/catalog/oversized-graphic-tee-black.jpg,
+UT-GT-BLA-L,4799300000037,Oversized Graphic Tee,L,Black,Urban Thread,100% cotton jersey,http://localhost:3000/demo/catalog/oversized-graphic-tee-black.jpg,
+UT-GT-WHI-M,4799300000044,Oversized Graphic Tee,M,White,Urban Thread,100% cotton jersey,http://localhost:3000/demo/catalog/oversized-graphic-tee-white.jpg,
+UT-GT-WHI-L,4799300000051,Oversized Graphic Tee,L,White,Urban Thread,100% cotton jersey,http://localhost:3000/demo/catalog/oversized-graphic-tee-white.jpg,
+UT-CP-KHA-30,4799300000068,Relaxed Cargo Pants,30,Khaki,Urban Thread,Cotton twill,http://localhost:3000/demo/catalog/relaxed-cargo-pants-khaki.jpg,belt
+UT-CP-KHA-32,4799300000075,Relaxed Cargo Pants,32,Khaki,Urban Thread,Cotton twill,http://localhost:3000/demo/catalog/relaxed-cargo-pants-khaki.jpg,belt
+UT-CP-KHA-34,4799300000082,Relaxed Cargo Pants,34,Khaki,Urban Thread,Cotton twill,http://localhost:3000/demo/catalog/relaxed-cargo-pants-khaki.jpg,belt
+UT-PJ-BLA-M,4799300000099,Puffer Jacket,M,Black,Urban Thread,"Recycled nylon, synthetic fill",http://localhost:3000/demo/catalog/puffer-jacket-black.jpg,hood|dust bag
+UT-PJ-BLA-L,4799300000105,Puffer Jacket,L,Black,Urban Thread,"Recycled nylon, synthetic fill",http://localhost:3000/demo/catalog/puffer-jacket-black.jpg,hood|dust bag
+UT-PJ-ORA-M,4799300000112,Puffer Jacket,M,Orange,Urban Thread,"Recycled nylon, synthetic fill",http://localhost:3000/demo/catalog/puffer-jacket-orange.jpg,hood|dust bag
+UT-DT-BLU-M,4799300000129,Denim Trucker Jacket,M,Blue,Rivet & Row,100% cotton denim,http://localhost:3000/demo/catalog/denim-trucker-jacket-blue.jpg,
+UT-DT-BLU-L,4799300000136,Denim Trucker Jacket,L,Blue,Rivet & Row,100% cotton denim,http://localhost:3000/demo/catalog/denim-trucker-jacket-blue.jpg,
+UT-PM-BLA-XS,4799300000143,Pleated Midi Skirt,XS,Black,Rivet & Row,Recycled polyester,http://localhost:3000/demo/catalog/pleated-midi-skirt-black.jpg,
+UT-PM-BLA-S,4799300000150,Pleated Midi Skirt,S,Black,Rivet & Row,Recycled polyester,http://localhost:3000/demo/catalog/pleated-midi-skirt-black.jpg,
+UT-PM-BLA-M,4799300000167,Pleated Midi Skirt,M,Black,Rivet & Row,Recycled polyester,http://localhost:3000/demo/catalog/pleated-midi-skirt-black.jpg,
+UT-CC-OAT-S,4799300000174,Chunky Knit Cardigan,S,Oat,Urban Thread,"60% cotton, 40% acrylic",http://localhost:3000/demo/catalog/chunky-knit-cardigan-oat.jpg,belt
+UT-CC-OAT-M,4799300000181,Chunky Knit Cardigan,M,Oat,Urban Thread,"60% cotton, 40% acrylic",http://localhost:3000/demo/catalog/chunky-knit-cardigan-oat.jpg,belt

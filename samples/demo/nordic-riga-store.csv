@@ -1,0 +1,17 @@
+sku,ean,title,size,colour,brand,material,photo_links,expected_parts
+RI-LD-SAN-36,4799200000014,Linen Summer Dress,36,Sand,Baltic Linen,100% linen,http://localhost:3000/demo/catalog/linen-summer-dress-sand.jpg,belt
+RI-LD-SAN-38,4799200000021,Linen Summer Dress,38,Sand,Baltic Linen,100% linen,http://localhost:3000/demo/catalog/linen-summer-dress-sand.jpg,belt
+RI-LD-SAN-40,4799200000038,Linen Summer Dress,40,Sand,Baltic Linen,100% linen,http://localhost:3000/demo/catalog/linen-summer-dress-sand.jpg,belt
+RI-LD-TER-38,4799200000045,Linen Summer Dress,38,Terracotta,Baltic Linen,100% linen,http://localhost:3000/demo/catalog/linen-summer-dress-terracotta.jpg,belt
+RI-LD-TER-40,4799200000052,Linen Summer Dress,40,Terracotta,Baltic Linen,100% linen,http://localhost:3000/demo/catalog/linen-summer-dress-terracotta.jpg,belt
+RI-HD-GRE-S,4799200000069,Organic Cotton Hoodie,S,Grey,Baltic Linen,100% organic cotton,http://localhost:3000/demo/catalog/organic-cotton-hoodie-grey.jpg,
+RI-HD-GRE-M,4799200000076,Organic Cotton Hoodie,M,Grey,Baltic Linen,100% organic cotton,http://localhost:3000/demo/catalog/organic-cotton-hoodie-grey.jpg,
+RI-HD-GRE-L,4799200000083,Organic Cotton Hoodie,L,Grey,Baltic Linen,100% organic cotton,http://localhost:3000/demo/catalog/organic-cotton-hoodie-grey.jpg,
+RI-HD-BLA-M,4799200000090,Organic Cotton Hoodie,M,Black,Baltic Linen,100% organic cotton,http://localhost:3000/demo/catalog/organic-cotton-hoodie-black.jpg,
+RI-HD-BLA-L,4799200000106,Organic Cotton Hoodie,L,Black,Baltic Linen,100% organic cotton,http://localhost:3000/demo/catalog/organic-cotton-hoodie-black.jpg,
+RI-WJ-OLI-M,4799200000113,Waxed Canvas Jacket,M,Olive,Nordvik,Waxed cotton canvas,http://localhost:3000/demo/catalog/waxed-canvas-jacket-olive.jpg,belt|hood
+RI-WJ-OLI-L,4799200000120,Waxed Canvas Jacket,L,Olive,Nordvik,Waxed cotton canvas,http://localhost:3000/demo/catalog/waxed-canvas-jacket-olive.jpg,belt|hood
+RI-WT-BLA-36,4799200000137,Wide Leg Trousers,36,Black,Alder & Co,Viscose blend,http://localhost:3000/demo/catalog/wide-leg-trousers-black.jpg,
+RI-WT-BLA-38,4799200000144,Wide Leg Trousers,38,Black,Alder & Co,Viscose blend,http://localhost:3000/demo/catalog/wide-leg-trousers-black.jpg,
+RI-TT-WHI-S,4799200000151,Ribbed Tank Top,S,White,Baltic Linen,"95% cotton, 5% elastane",http://localhost:3000/demo/catalog/ribbed-tank-top-white.jpg,
+RI-TT-WHI-M,4799200000168,Ribbed Tank Top,M,White,Baltic Linen,"95% cotton, 5% elastane",http://localhost:3000/demo/catalog/ribbed-tank-top-white.jpg,

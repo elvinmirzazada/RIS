@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+/* Design tokens. See docs/design-system.md. Pages use the utilities these create
+   (bg-page, text-muted, border-line, bg-accent, rounded-card ...), never raw values. */
+@theme {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* Neutrals (warm) */
+  --color-page: #f6f5f1;
+  --color-surface: #ffffff;
+  --color-sunken: #eeede8;
+  --color-line: #e2e0d8;
+  --color-line-strong: #8a8f8b;
+  --color-ink: #1b1f1c;
+  --color-muted: #565c58;
+
+  /* Accent (green): primary actions, focus, selected */
+  --color-accent: #1f7a4d;
+  --color-accent-hover: #176340;
+  --color-accent-soft: #e3f3ea;
+  --color-accent-ink: #14583a;
+
+  /* Status */
+  --color-success-soft: #e3f3ea;
+  --color-success-ink: #14583a;
+  --color-warning: #f2c94c;
+  --color-warning-soft: #fdf0c4;
+  --color-warning-ink: #5c4300;
+  --color-danger: #b42318;
+  --color-danger-hover: #8f1c12;
+  --color-danger-soft: #fdecea;
+  --color-danger-ink: #8f1c12;
+
+  /* Grades: background and the text colour that goes on it */
+  --color-grade-a: #1f7a4d;
+  --color-grade-a-ink: #ffffff;
+  --color-grade-b: #cfe8a8;
+  --color-grade-b-ink: #25400d;
+  --color-grade-c: #fcd34d;
+  --color-grade-c-ink: #3f2a00;
+  --color-grade-d: #b42318;
+  --color-grade-d-ink: #ffffff;
+  --color-grade-x: #4a524d;
+  --color-grade-x-ink: #ffffff;
+
+  /* Type scale: body never below 16px */
+  --text-sm: 0.9375rem;
+  --text-sm--line-height: 1.4;
+  --text-base: 1rem;
+  --text-base--line-height: 1.5;
+  --text-lg: 1.125rem;
+  --text-lg--line-height: 1.5;
+  --text-xl: 1.25rem;
+  --text-xl--line-height: 1.4;
+  --text-2xl: 1.625rem;
+  --text-2xl--line-height: 1.25;
+  --text-3xl: 2rem;
+  --text-3xl--line-height: 1.2;
+  --text-grade: 3rem;
+  --text-grade--line-height: 1;
+
+  /* Radii */
+  --radius-control: 0.625rem;
+  --radius-card: 1rem;
+  --radius-pill: 999px;
+
+  /* Shadows */
+  --shadow-card: 0 1px 2px rgb(27 31 28 / 0.05);
+  --shadow-raised: 0 8px 24px rgb(27 31 28 / 0.12);
+
+  /* Layout */
+  --container-page: 80rem;
+  --container-narrow: 28rem;
+  --spacing-topbar: 3.75rem;
+  --spacing-touch: 2.75rem;
+  --spacing-touch-lg: 3.5rem;
+}
+
+html {
+  background: var(--color-page);
+  color: var(--color-ink);
+  font-size: 16px;
+  color-scheme: light;
+  /* Keep focused fields clear of the sticky action bars on operator screens */
+  scroll-padding-bottom: 9rem;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--color-page);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
