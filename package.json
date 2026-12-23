@@ -6,7 +6,7 @@
     "predev": "node scripts/copy-zxing-wasm.mjs",
     "dev": "next dev",
     "dev:lan": "node scripts/dev-lan.mjs",
-    "prebuild": "node scripts/copy-zxing-wasm.mjs",
+    "prebuild": "prisma generate && node scripts/copy-zxing-wasm.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
