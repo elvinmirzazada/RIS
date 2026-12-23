@@ -10,6 +10,7 @@ import { FinalizeForm } from "./finalize-form";
 
 export default async function ResultPage({ params }: PageProps<"/scan/items/[id]/result">) {
   const user = await requireRole("OPERATOR", "MERCHANT_ADMIN", "ADMIN");
+  await new Promise((r) => setTimeout(r, 2000)); // TEMP-DELAY
   const { id } = await params;
 
   const progress = await getItemProgress({ itemId: id, actor: user });

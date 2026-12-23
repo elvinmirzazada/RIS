@@ -21,6 +21,7 @@ function partList(expectedParts: unknown): string[] {
 
 export default async function CheckPage({ params }: PageProps<"/scan/check/[productId]">) {
   const user = await requireRole("OPERATOR", "MERCHANT_ADMIN", "ADMIN");
+  await new Promise((r) => setTimeout(r, 2000)); // TEMP-DELAY
   const { productId } = await params;
 
   const product = await prisma.product.findUnique({ where: { id: productId }, include: { merchant: true } });

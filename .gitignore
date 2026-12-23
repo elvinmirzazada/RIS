@@ -59,3 +59,7 @@ next-env.d.ts
 
 # backups written by `pnpm backup`
 /backups/
+
+# safety: a copy of the hosted settings without the leading dot
+/env.hosted
+/env.*

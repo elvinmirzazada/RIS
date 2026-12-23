@@ -1,5 +1,6 @@
-import Link from "next/link";
 import type { ComponentProps } from "react";
+import { AppLink } from "./link-progress";
+import { Spinner } from "./loader";
 import { cn } from "./cn";
 
 export type ButtonVariant = "primary" | "secondary" | "quiet" | "destructive";
@@ -19,7 +20,7 @@ const sizes: Record<ButtonSize, string> = {
 
 export function buttonClass(variant: ButtonVariant = "primary", size: ButtonSize = "md", extra?: string) {
   return cn(
-    "inline-flex items-center justify-center gap-2 rounded-control font-medium transition-colors",
+    "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-control font-medium transition-colors",
     "disabled:cursor-not-allowed disabled:opacity-60 aria-disabled:opacity-60",
     variants[variant],
     sizes[size],
@@ -37,13 +38,14 @@ type ButtonProps = ComponentProps<"button"> & {
 export function Button({ variant = "primary", size = "md", pending, pendingLabel, className, children, disabled, type = "button", ...rest }: ButtonProps) {
   return (
     <button type={type} disabled={disabled || pending} aria-busy={pending || undefined} className={buttonClass(variant, size, className)} {...rest}>
+      {pending && <Spinner />}
       {pending ? (pendingLabel ?? children) : children}
     </button>
   );
 }
 
-type ButtonLinkProps = ComponentProps<typeof Link> & { variant?: ButtonVariant; size?: ButtonSize };
+type ButtonLinkProps = ComponentProps<typeof AppLink> & { variant?: ButtonVariant; size?: ButtonSize };
 
 export function ButtonLink({ variant = "secondary", size = "md", className, ...rest }: ButtonLinkProps) {
-  return <Link className={buttonClass(variant, size, className)} {...rest} />;
+  return <AppLink className={buttonClass(variant, size, className)} {...rest} />;
 }

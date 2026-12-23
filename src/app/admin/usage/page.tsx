@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { AppLink } from "@/components/ui/link-progress";
 import { requireRole } from "@/lib/session";
 import { APP_TIME_ZONE, currentMonth } from "@/lib/time";
 import { getUsage } from "@/lib/usage";
@@ -16,6 +16,7 @@ const num = "lg:text-right lg:tabular-nums";
 
 export default async function UsagePage({ searchParams }: PageProps<"/admin/usage">) {
   const user = await requireRole("ADMIN", "MERCHANT_ADMIN");
+  await new Promise((r) => setTimeout(r, 2000)); // TEMP-DELAY
   const month = parseMonth((await searchParams).month);
   const usage = await getUsage(month, user);
   const isCurrent = month === currentMonth();
@@ -54,7 +55,7 @@ export default async function UsagePage({ searchParams }: PageProps<"/admin/usag
           {usage.rows.map((r) => (
             <Tr key={r.merchantId} className={r.total === 0 ? "text-muted" : ""}>
               <Td className="order-1 min-w-0 flex-1 text-lg font-semibold lg:text-base">
-                <Link href={`/admin/merchants/${r.merchantId}`} className="underline underline-offset-2">{r.merchantName}</Link>
+                <AppLink href={`/admin/merchants/${r.merchantId}`} className="underline underline-offset-2">{r.merchantName}</AppLink>
               </Td>
               <Td className="order-2"><Badge>{TIER_LABELS[r.tier]}</Badge></Td>
               <Td label="Total" className={`order-3 w-full font-semibold lg:w-auto ${num}`}>{r.total}</Td>

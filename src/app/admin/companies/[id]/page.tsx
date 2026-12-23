@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import Link from "next/link";
+import { AppLink } from "@/components/ui/link-progress";
 import { getCompany } from "@/lib/companies";
 import { requireRole } from "@/lib/session";
 import { Badge } from "@/components/ui/badge";
@@ -17,6 +17,7 @@ import { CreateCompanyAdminForm } from "./create-company-admin-form";
 
 export default async function CompanyPage({ params }: PageProps<"/admin/companies/[id]">) {
   const user = await requireRole("ADMIN");
+  await new Promise((r) => setTimeout(r, 2000)); // TEMP-DELAY
   const { id } = await params;
 
   const company = await getCompany(user, id);
@@ -38,13 +39,13 @@ export default async function CompanyPage({ params }: PageProps<"/admin/companie
               <ul className="flex flex-col gap-2">
                 {company.merchants.map((m) => (
                   <li key={m.id}>
-                    <Link
+                    <AppLink
                       href={`/admin/merchants/${m.id}`}
                       className="flex min-h-touch items-center justify-between gap-3 rounded-card border border-line bg-surface px-4 py-2 shadow-card hover:bg-sunken"
                     >
                       <span className="font-medium">{m.name}</span>
                       <Badge>{TIER_LABELS[m.tier]}</Badge>
-                    </Link>
+                    </AppLink>
                   </li>
                 ))}
               </ul>

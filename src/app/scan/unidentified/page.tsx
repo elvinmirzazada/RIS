@@ -9,6 +9,7 @@ import { UnidentifiedForm } from "./unidentified-form";
 
 export default async function UnidentifiedPage({ searchParams }: PageProps<"/scan/unidentified">) {
   const user = await requireRole("OPERATOR", "MERCHANT_ADMIN", "ADMIN");
+  await new Promise((r) => setTimeout(r, 2000)); // TEMP-DELAY
   const merchantId = await getCurrentMerchantId(user);
   if (!merchantId) redirect("/scan");
   const merchant = (await listAccessibleMerchants(user)).find((m) => m.id === merchantId);

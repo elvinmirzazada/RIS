@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { AppLink } from "@/components/ui/link-progress";
 import { redirect } from "next/navigation";
 import type { Grade } from "@/generated/prisma/client";
 import { listAccessibleMerchants } from "@/lib/access";
@@ -31,6 +31,7 @@ function param(value: string | string[] | undefined): string | undefined {
 
 export default async function SavedItemsPage({ searchParams }: PageProps<"/scan/saved">) {
   const user = await requireRole("OPERATOR", "MERCHANT_ADMIN", "ADMIN");
+  await new Promise((r) => setTimeout(r, 2000)); // TEMP-DELAY
   const sp = await searchParams;
   const rawPeriod = param(sp.period);
   const period = SAVED_PERIODS.find((p) => p === rawPeriod) ?? "today";
@@ -85,22 +86,22 @@ export default async function SavedItemsPage({ searchParams }: PageProps<"/scan/
         {merchantId && (
           <nav aria-label="Period and operator" className="flex flex-wrap items-center gap-2">
             {SAVED_PERIODS.map((p) => (
-              <Link
+              <AppLink
                 key={p}
                 href={href({ period: p, page: 1 })}
                 aria-current={p === period ? "true" : undefined}
                 className={`${chip} ${p === period ? chipOn : ""}`}
               >
                 {PERIOD_LABEL[p]}
-              </Link>
+              </AppLink>
             ))}
-            <Link
+            <AppLink
               href={href({ mine: !onlyMine, page: 1 })}
               aria-pressed={onlyMine}
               className={`${chip} sm:ml-auto ${onlyMine ? chipOn : ""}`}
             >
               Only mine
-            </Link>
+            </AppLink>
           </nav>
         )}
       </Card>
@@ -148,19 +149,19 @@ export default async function SavedItemsPage({ searchParams }: PageProps<"/scan/
                     return (
                       <Tr key={it.id}>
                         <Td className="order-1 row-span-2 max-lg:w-16">
-                          <Link href={detail} aria-label="Open item" className="block size-16 lg:size-12">
+                          <AppLink href={detail} aria-label="Open item" className="block size-16 lg:size-12">
                             {it.thumbnailPhotoId ? (
                               // eslint-disable-next-line @next/next/no-img-element
                               <img src={`/photos/${it.thumbnailPhotoId}`} alt="" loading="lazy" className="size-16 rounded-control border border-line object-cover lg:size-12" />
                             ) : (
                               <span className="block size-16 rounded-control border border-line bg-sunken lg:size-12" />
                             )}
-                          </Link>
+                          </AppLink>
                         </Td>
                         <Td label="Saved" className="order-5 whitespace-nowrap text-sm text-muted lg:text-base lg:text-ink">{formatDateTime(it.savedAt)}</Td>
                         <Td className="order-3 ml-auto"><GradeBadge grade={it.grade} /></Td>
                         <Td className="order-2 min-w-0 max-lg:basis-[calc(100%-8.5rem)]">
-                          <Link href={detail} className="text-lg font-semibold underline-offset-2 hover:underline lg:text-base">{it.productTitle ?? "Unidentified"}</Link>
+                          <AppLink href={detail} className="text-lg font-semibold underline-offset-2 hover:underline lg:text-base">{it.productTitle ?? "Unidentified"}</AppLink>
                         </Td>
                         <Td label="SKU" className="order-6 whitespace-nowrap text-sm text-muted lg:text-base lg:text-ink">{it.sku}</Td>
                         <Td label="Size" className="order-4 text-base max-lg:font-medium">{it.size}</Td>

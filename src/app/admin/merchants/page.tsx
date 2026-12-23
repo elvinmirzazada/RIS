@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { AppLink } from "@/components/ui/link-progress";
 import { listCompanies } from "@/lib/companies";
 import { listMerchantsFor } from "@/lib/merchants";
 import { requireRole } from "@/lib/session";
@@ -12,6 +12,7 @@ import { CreateMerchantForm } from "./create-merchant-form";
 
 export default async function MerchantsPage() {
   const user = await requireRole("ADMIN", "MERCHANT_ADMIN");
+  await new Promise((r) => setTimeout(r, 2000)); // TEMP-DELAY
   const isPlatformAdmin = user.role === "ADMIN";
 
   const [merchants, companies] = await Promise.all([
@@ -44,7 +45,7 @@ export default async function MerchantsPage() {
               {merchants.map((m) => (
                 <Tr key={m.id}>
                   <Td className="order-1 min-w-0 flex-1 text-lg font-semibold lg:text-base">
-                    <Link href={`/admin/merchants/${m.id}`} className="underline underline-offset-2">{m.name}</Link>
+                    <AppLink href={`/admin/merchants/${m.id}`} className="underline underline-offset-2">{m.name}</AppLink>
                   </Td>
                   {isPlatformAdmin && <Td label="Company" className="order-3 w-full lg:w-auto">{m.companyName}</Td>}
                   <Td className="order-2"><Badge>{TIER_LABELS[m.tier]}</Badge></Td>

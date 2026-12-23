@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { AppLink } from "@/components/ui/link-progress";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import type { Product } from "@/generated/prisma/client";
@@ -27,7 +27,7 @@ function CandidateRow({ product }: { product: Product }) {
   const details = [product.size, product.colour].filter(Boolean).join(", ");
   return (
     <li>
-      <Link
+      <AppLink
         href={`/scan/check/${product.id}`}
         className="flex min-h-20 items-center gap-4 rounded-card border border-line bg-surface p-3 shadow-card hover:bg-sunken"
       >
@@ -48,7 +48,7 @@ function CandidateRow({ product }: { product: Product }) {
             {details ? ` · ${details}` : ""}
           </span>
         </div>
-      </Link>
+      </AppLink>
     </li>
   );
 }
@@ -89,6 +89,7 @@ function Result({ code, result }: { code: string; result: Exclude<LookupResult, 
 
 export default async function ScanPage({ searchParams }: PageProps<"/scan">) {
   const user = await requireRole("OPERATOR", "MERCHANT_ADMIN", "ADMIN");
+  await new Promise((r) => setTimeout(r, 2000)); // TEMP-DELAY
   const sp = await searchParams;
   const rawCode = Array.isArray(sp.code) ? sp.code[0] : sp.code;
   const code = (rawCode ?? "").trim();
@@ -115,7 +116,7 @@ export default async function ScanPage({ searchParams }: PageProps<"/scan">) {
       {savedLabel && (
         <Alert tone="success" live className="flex flex-wrap items-center gap-x-2 gap-y-1">
           <span>Saved: {savedLabel}.</span>
-          <Link href={`/scan/items/${rawSaved}`} className="font-semibold underline underline-offset-2">View item</Link>
+          <AppLink href={`/scan/items/${rawSaved}`} className="font-semibold underline underline-offset-2">View item</AppLink>
         </Alert>
       )}
       <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
@@ -148,7 +149,7 @@ export default async function ScanPage({ searchParams }: PageProps<"/scan">) {
           <h2 id="in-progress" className="text-xl font-semibold">In progress</h2>
           {savedToday !== null && (
             <p className="text-base">
-              <Link href="/scan/saved" className="font-semibold underline underline-offset-2">Saved today: {savedToday}</Link>
+              <AppLink href="/scan/saved" className="font-semibold underline underline-offset-2">Saved today: {savedToday}</AppLink>
             </p>
           )}
           {inProgress.length === 0 ? (
@@ -157,7 +158,7 @@ export default async function ScanPage({ searchParams }: PageProps<"/scan">) {
             <ul className="flex flex-col gap-2">
               {inProgress.map((i) => (
                 <li key={i.id}>
-                  <Link
+                  <AppLink
                     href={`/scan/items/${i.id}`}
                     className="flex min-h-touch-lg flex-col justify-center gap-0.5 rounded-card border border-line bg-surface px-4 py-3 shadow-card hover:bg-sunken"
                   >
@@ -165,7 +166,7 @@ export default async function ScanPage({ searchParams }: PageProps<"/scan">) {
                     <span className="text-base text-muted">
                       {i.merchantName} · {i.scannedAt.toLocaleString("en-GB", { dateStyle: "short", timeStyle: "short" })}
                     </span>
-                  </Link>
+                  </AppLink>
                 </li>
               ))}
             </ul>

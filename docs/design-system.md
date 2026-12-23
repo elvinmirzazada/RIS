@@ -15,7 +15,7 @@ Reference for building the next screen. Tokens live in `src/app/globals.css` und
 | `warning(-soft/-ink)`, `danger(-soft/-ink/-hover)`, `success-soft/-ink` | see file | alerts, badges, errors |
 | `grade-a` to `grade-x` with `-ink` | A green/white, B pale green/dark green, C amber/dark brown, D red/white, X grey/white | grades; the letter is always shown |
 
-Type: Inter (self-hosted by `next/font`), sizes `text-sm` 15 px (secondary only), `base` 16, `lg` 18, `xl` 20, `2xl` 26, `3xl` 32, `text-grade` 48. Radii: `rounded-control` 10 px, `rounded-card` 16 px, `rounded-pill`. Shadows: `shadow-card`, `shadow-raised`. Touch sizes: `min-h-touch` 44 px, `min-h-touch-lg` 56 px (operator screens). Top bar height `h-topbar`. Focus: global 3 px accent outline on `:focus-visible`. Motion: only colour transitions; reduced motion is honoured globally.
+Type: Inter (self-hosted by `next/font`), sizes `text-sm` 15 px (secondary only), `base` 16, `lg` 18, `xl` 20, `2xl` 26, `3xl` 32, `text-grade` 48. Radii: `rounded-control` 10 px, `rounded-card` 16 px, `rounded-pill`. Shadows: `shadow-card`, `shadow-raised`. Touch sizes: `min-h-touch` 44 px, `min-h-touch-lg` 56 px (operator screens). Top bar height `h-topbar`. Focus: global 3 px accent outline on `:focus-visible`. Motion: colour transitions and the loading indicators below; reduced motion is honoured globally (loaders switch to a slow fade).
 
 ## Components (`src/components/ui/`)
 
@@ -32,6 +32,10 @@ Type: Inter (self-hosted by `next/font`), sizes `text-sm` 15 px (secondary only)
 - `FormFeedback`: shows the result of a server action (error announced, success as status).
 - `Input` and `Select` take `size="lg"` (56 px) on operator screens.
 - `AppShell`: the one top bar, used by /admin, /scan and /items. Pass `nav`, `context` (merchant or company name), `email`. Layouts call `requireRole` first, then render the shell. `navAt="lg"` moves the links into the Menu button below 1024 px (the admin area has six links).
+- `Loader` (full content area, `role="status"`, visually hidden "Loading") and `Spinner` (inline, 20 px, used by `Button` when `pending`): two counter-rotating gradient arcs round a breathing core with a soft accent glow, pure SVG and CSS (keyframes `loader-*` in `globals.css`). The loader fades in only after 150 ms so quick loads never flash, and reserves `min-h-[60vh]` so nothing shifts. Reduced motion: no rotation, a calm pulse.
+- Page loading: every route segment that fetches has a `loading.tsx` that renders `PageLoading` (admin, scan, items and their nested pages). The shell stays; only the content area shows the loader. New pages that fetch data get their own `loading.tsx`.
+- `AppLink` (`link-progress.tsx`) is `next/link` plus a pending signal; use it (or `ButtonLink`) instead of `Link`. `ProgressBar`, rendered once by `AppShell`, is a slim sweeping bar at the top of the window that shows while any `AppLink` navigation is pending (uses `useLinkStatus`), so there is feedback before the next page starts to render and on same-page changes such as filters.
+- `AppShell` takes `tabBar` (operator only, set in `scan/layout.tsx`): below 1024 px the links become a 56 px bottom tab bar (28 px inline SVG icons from `nav-icons.tsx`, label, accent top edge and soft fill plus `aria-current` on the active tab, `env(safe-area-inset-bottom)` padding) and the top Menu button is not rendered; the top bar keeps logo, email and Sign out. `main` gets bottom padding for the bar. Rule: the tab bar is hidden on the three flow screens (check, photos, result; `hidesTabBar` in `nav.ts`) because those own the bottom with a fixed or sticky action bar; the logo (links to Scan) and the screens' own Cancel / Back buttons are the way out. Other roles keep the top Menu.
 - `src/app/not-found.tsx` and `src/app/error.tsx` are the not-found and error pages; they render inside the area's shell.
 
 ## Breakpoints
@@ -41,6 +45,7 @@ Tailwind defaults. Phone is the base style. `sm` 640, `md` 768 (top-bar navigati
 ## Rules for small screens
 
 - Tables: below `lg` every row is a card. Keep the title and grade on the first line, short facts (size, colour, dates, codes) as a wrapping "Label: value" line, the long text last. Empty values are hidden on the card. Use `order-*` on cells to place them; the header row stays for screen readers.
+- Admin products: `/admin/products` shows one merchant's catalog; the merchant picker (only merchants the person manages) keeps its choice in `?merchant=`. The list is `ProductList` in `src/app/admin/products/product-list.tsx`. `/admin/merchants/[id]/products` redirects there.
 - Navigation: from `md` up, links sit in the top bar. Below, a "Menu" button (44 px) opens a panel with the links, email and Sign out; it closes on navigation and Escape.
 - Forms: one column, controls full width, 44 px or more. The main action sits at the bottom of the screen on operator flows (sticky bar) and is full width on phones.
 - Detail that is secondary (product specifications on the check screen) goes behind a disclosure on phones and is shown in full from `md`.

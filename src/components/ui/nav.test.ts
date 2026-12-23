@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { currentHref, type NavItem } from "./nav";
+import { currentHref, hidesTabBar, type NavItem } from "./nav";
 
 const scan: NavItem[] = [
   { href: "/scan", label: "Scan" },
@@ -29,5 +29,14 @@ describe("currentHref", () => {
   it("matches whole path segments and may match nothing", () => {
     expect(currentHref("/scanner", scan)).toBeNull();
     expect(currentHref("/login", scan)).toBeNull();
+  });
+});
+
+describe("hidesTabBar", () => {
+  it("hides the phone tab bar only on the three operator flow screens", () => {
+    expect(hidesTabBar("/scan/check/abc")).toBe(true);
+    expect(hidesTabBar("/scan/items/abc/photos")).toBe(true);
+    expect(hidesTabBar("/scan/items/abc/result")).toBe(true);
+    for (const p of ["/scan", "/scan/saved", "/scan/unidentified", "/scan/items/abc"]) expect(hidesTabBar(p)).toBe(false);
   });
 });

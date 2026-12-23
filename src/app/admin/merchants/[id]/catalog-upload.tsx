@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { AppLink } from "@/components/ui/link-progress";
 import { useActionState } from "react";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -56,7 +56,7 @@ export function CatalogUpload({ merchantId }: { merchantId: string }) {
       {state?.ok && (
         <Alert tone="success">
           Added {state.added}, updated {state.updated}, deactivated {state.deactivated}, total {state.total}.{" "}
-          <Link href={`/admin/merchants/${merchantId}/products`} className="underline underline-offset-2">View products</Link>
+          <AppLink href={`/admin/products?merchant=${merchantId}`} className="underline underline-offset-2">View products</AppLink>
         </Alert>
       )}
       <Button type="submit" pending={pending} pendingLabel="Uploading..." className="w-full sm:w-fit sm:min-w-40">

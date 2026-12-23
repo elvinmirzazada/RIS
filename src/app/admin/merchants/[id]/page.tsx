@@ -14,6 +14,7 @@ import { EditMerchantForm } from "./edit-merchant-form";
 
 export default async function MerchantPage({ params }: PageProps<"/admin/merchants/[id]">) {
   const user = await requireRole("ADMIN", "MERCHANT_ADMIN");
+  await new Promise((r) => setTimeout(r, 2000)); // TEMP-DELAY
   const { id } = await params;
 
   const merchant = await getMerchantFor(user, id);
@@ -34,7 +35,7 @@ export default async function MerchantPage({ params }: PageProps<"/admin/merchan
             {user.role === "ADMIN" && <span>Company: {merchant.company.name}</span>}
           </span>
         }
-        actions={<ButtonLink href={`/admin/merchants/${merchant.id}/products`} variant="secondary">Products</ButtonLink>}
+        actions={<ButtonLink href={`/admin/products?merchant=${merchant.id}`} variant="secondary">Products</ButtonLink>}
       />
       <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
         <Card>

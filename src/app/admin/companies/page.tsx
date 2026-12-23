@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { AppLink } from "@/components/ui/link-progress";
 import { listCompanies } from "@/lib/companies";
 import { requireRole } from "@/lib/session";
 import { Card, CardTitle } from "@/components/ui/card";
@@ -9,6 +9,7 @@ import { CreateCompanyForm } from "./create-company-form";
 
 export default async function CompaniesPage() {
   const user = await requireRole("ADMIN");
+  await new Promise((r) => setTimeout(r, 2000)); // TEMP-DELAY
   const companies = await listCompanies(user);
 
   return (
@@ -34,7 +35,7 @@ export default async function CompaniesPage() {
               {companies.map((c) => (
                 <Tr key={c.id}>
                   <Td className="order-1 w-full text-lg font-semibold lg:w-auto lg:text-base">
-                    <Link href={`/admin/companies/${c.id}`} className="underline underline-offset-2">{c.name}</Link>
+                    <AppLink href={`/admin/companies/${c.id}`} className="underline underline-offset-2">{c.name}</AppLink>
                   </Td>
                   <Td label="Merchants" className="order-2">{c.merchantCount}</Td>
                   <Td label="Users" className="order-3">{c.userCount}</Td>

@@ -74,6 +74,7 @@
   --spacing-topbar: 3.75rem;
   --spacing-touch: 2.75rem;
   --spacing-touch-lg: 3.5rem;
+  --spacing-tabbar: 3.5rem;
 }
 
 html {
@@ -97,10 +98,36 @@ body {
   outline-offset: 2px;
 }
 
+/* Loader. Pure CSS; see src/components/ui/loader.tsx and docs/design-system.md */
+@keyframes loader-rotate { to { transform: rotate(360deg); } }
+@keyframes loader-rotate-reverse { to { transform: rotate(-360deg); } }
+@keyframes loader-breathe { 0%, 100% { transform: scale(0.8); opacity: 0.7; } 50% { transform: scale(1.15); opacity: 1; } }
+@keyframes loader-pulse { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
+@keyframes loader-appear { from { opacity: 0; } to { opacity: 1; } }
+@keyframes progress-sweep { from { transform: translateX(-100%); } to { transform: translateX(300%); } }
+
+.loader-spin, .loader-spin-reverse, .loader-core { transform-box: view-box; transform-origin: 60px 60px; }
+.loader-spin { animation: loader-rotate 1.1s linear infinite; }
+.loader-spin-reverse { animation: loader-rotate-reverse 1.7s linear infinite; }
+svg:not(.loader-glow) > .loader-spin { transform-box: view-box; transform-origin: 12px 12px; animation-duration: 0.8s; }
+.loader-core { animation: loader-breathe 1.6s ease-in-out infinite; }
+.loader-glow { filter: drop-shadow(0 0 10px color-mix(in srgb, var(--color-accent) 35%, transparent)); }
+/* No flash for loads under about 150 ms: the loader fades in only after that */
+.loader-delay { opacity: 0; animation: loader-appear 200ms ease-out 150ms forwards; }
+.progress-bar { background: color-mix(in srgb, var(--color-accent) 15%, transparent); }
+.progress-bar-sweep { animation: progress-sweep 1.1s ease-in-out infinite; box-shadow: 0 0 10px color-mix(in srgb, var(--color-accent) 60%, transparent); }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+  /* Loading indicators stay visible but calm: a slow fade instead of rotation or sweep */
+  .loader-spin, .loader-spin-reverse, svg:not(.loader-glow) > .loader-spin, .loader-core, .progress-bar-sweep {
+    animation: loader-pulse 1.8s ease-in-out infinite !important;
+    animation-duration: 1.8s !important;
+  }
+  .progress-bar-sweep { width: 100%; }
+  .loader-delay { animation: loader-appear 0.01ms linear 150ms forwards !important; animation-duration: 0.01ms !important; }
 }

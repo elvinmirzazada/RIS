@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { AppLink } from "@/components/ui/link-progress";
 import { useActionState } from "react";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -16,7 +16,7 @@ export function FinalizeForm({ itemId }: { itemId: string }) {
           {state.missingShots && state.missingShots.length > 0 && (
             <>
               {" "}
-              <Link href={`/scan/items/${itemId}/photos`} className="underline underline-offset-2">Go to photos</Link>
+              <AppLink href={`/scan/items/${itemId}/photos`} className="underline underline-offset-2">Go to photos</AppLink>
             </>
           )}
         </Alert>
