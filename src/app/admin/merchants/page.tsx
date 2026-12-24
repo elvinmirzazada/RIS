@@ -12,7 +12,6 @@ import { CreateMerchantForm } from "./create-merchant-form";
 
 export default async function MerchantsPage() {
   const user = await requireRole("ADMIN", "MERCHANT_ADMIN");
-  await new Promise((r) => setTimeout(r, 2000)); // TEMP-DELAY
   const isPlatformAdmin = user.role === "ADMIN";
 
   const [merchants, companies] = await Promise.all([

@@ -12,7 +12,6 @@ const first = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v
 
 export default async function ProductsPage({ searchParams }: PageProps<"/admin/products">) {
   const user = await requireRole("ADMIN", "MERCHANT_ADMIN");
-  await new Promise((r) => setTimeout(r, 2000)); // TEMP-DELAY
   const sp = await searchParams;
 
   // Only merchants this person may manage. A merchant outside that list is a 404 and shows no data.

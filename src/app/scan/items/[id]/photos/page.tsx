@@ -10,7 +10,6 @@ import { ShotTile } from "./shot-tile";
 
 export default async function PhotosPage({ params }: PageProps<"/scan/items/[id]/photos">) {
   const user = await requireRole("OPERATOR", "MERCHANT_ADMIN", "ADMIN");
-  await new Promise((r) => setTimeout(r, 2000)); // TEMP-DELAY
   const { id } = await params;
 
   const progress = await getItemProgress({ itemId: id, actor: user });

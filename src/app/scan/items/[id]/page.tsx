@@ -14,7 +14,6 @@ import { ActionBox, GradeBlock, PhotoThumbs, Reasons } from "./result/grade-bloc
 
 export default async function ItemPage({ params }: PageProps<"/scan/items/[id]">) {
   const user = await requireRole("OPERATOR", "MERCHANT_ADMIN", "ADMIN");
-  await new Promise((r) => setTimeout(r, 2000)); // TEMP-DELAY
   const { id } = await params;
 
   const progress = await getItemProgress({ itemId: id, actor: user });

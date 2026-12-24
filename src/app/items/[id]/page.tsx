@@ -12,7 +12,6 @@ import { resolveScope } from "../scope";
 
 export default async function ItemDetailPage({ params, searchParams }: PageProps<"/items/[id]">) {
   const user = await requireRole("MERCHANT", "MERCHANT_ADMIN", "ADMIN");
-  await new Promise((r) => setTimeout(r, 2000)); // TEMP-DELAY
   const { id } = await params;
   const sp = await searchParams;
   const scope = await resolveScope(user, sp.merchant);

@@ -16,7 +16,6 @@ const num = "lg:text-right lg:tabular-nums";
 
 export default async function UsagePage({ searchParams }: PageProps<"/admin/usage">) {
   const user = await requireRole("ADMIN", "MERCHANT_ADMIN");
-  await new Promise((r) => setTimeout(r, 2000)); // TEMP-DELAY
   const month = parseMonth((await searchParams).month);
   const usage = await getUsage(month, user);
   const isCurrent = month === currentMonth();

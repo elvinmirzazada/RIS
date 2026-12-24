@@ -9,7 +9,6 @@ import { CreateCompanyForm } from "./create-company-form";
 
 export default async function CompaniesPage() {
   const user = await requireRole("ADMIN");
-  await new Promise((r) => setTimeout(r, 2000)); // TEMP-DELAY
   const companies = await listCompanies(user);
 
   return (

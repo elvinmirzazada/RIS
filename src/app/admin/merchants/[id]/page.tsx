@@ -14,7 +14,6 @@ import { EditMerchantForm } from "./edit-merchant-form";
 
 export default async function MerchantPage({ params }: PageProps<"/admin/merchants/[id]">) {
   const user = await requireRole("ADMIN", "MERCHANT_ADMIN");
-  await new Promise((r) => setTimeout(r, 2000)); // TEMP-DELAY
   const { id } = await params;
 
   const merchant = await getMerchantFor(user, id);

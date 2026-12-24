@@ -31,7 +31,6 @@ function param(value: string | string[] | undefined): string | undefined {
 
 export default async function SavedItemsPage({ searchParams }: PageProps<"/scan/saved">) {
   const user = await requireRole("OPERATOR", "MERCHANT_ADMIN", "ADMIN");
-  await new Promise((r) => setTimeout(r, 2000)); // TEMP-DELAY
   const sp = await searchParams;
   const rawPeriod = param(sp.period);
   const period = SAVED_PERIODS.find((p) => p === rawPeriod) ?? "today";

@@ -89,7 +89,6 @@ function Result({ code, result }: { code: string; result: Exclude<LookupResult, 
 
 export default async function ScanPage({ searchParams }: PageProps<"/scan">) {
   const user = await requireRole("OPERATOR", "MERCHANT_ADMIN", "ADMIN");
-  await new Promise((r) => setTimeout(r, 2000)); // TEMP-DELAY
   const sp = await searchParams;
   const rawCode = Array.isArray(sp.code) ? sp.code[0] : sp.code;
   const code = (rawCode ?? "").trim();

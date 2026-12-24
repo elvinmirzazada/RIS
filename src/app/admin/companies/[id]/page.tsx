@@ -17,7 +17,6 @@ import { CreateCompanyAdminForm } from "./create-company-admin-form";
 
 export default async function CompanyPage({ params }: PageProps<"/admin/companies/[id]">) {
   const user = await requireRole("ADMIN");
-  await new Promise((r) => setTimeout(r, 2000)); // TEMP-DELAY
   const { id } = await params;
 
   const company = await getCompany(user, id);

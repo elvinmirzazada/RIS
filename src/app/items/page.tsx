@@ -20,7 +20,6 @@ const GRADES: Grade[] = ["A", "B", "C", "D", "X"];
 
 export default async function ItemsPage({ searchParams }: PageProps<"/items">) {
   const user = await requireRole("MERCHANT", "MERCHANT_ADMIN", "ADMIN");
-  await new Promise((r) => setTimeout(r, 2000)); // TEMP-DELAY
   const sp = await searchParams;
   const scope = await resolveScope(user, sp.merchant);
 

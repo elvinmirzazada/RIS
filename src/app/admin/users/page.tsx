@@ -14,7 +14,6 @@ import { UserRowActions } from "./user-row-actions";
 
 export default async function UsersPage() {
   const user = await requireRole("ADMIN", "MERCHANT_ADMIN");
-  await new Promise((r) => setTimeout(r, 2000)); // TEMP-DELAY
   const isPlatformAdmin = user.role === "ADMIN";
 
   const [users, merchants, companies] = await Promise.all([
